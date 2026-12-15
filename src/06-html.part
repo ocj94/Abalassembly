@@ -130,6 +130,9 @@
     <button class="cc-button-component cc-button-ghost cc-bg-ghost cc-button-large sidebar-item" id="sid-lecons" data-click="showPage('lecons'); fermerMenuMobile();">
       <span class="s-icon">🎓</span><span class="s-label">Sept leçons</span>
     </button>
+    <button class="cc-button-component cc-button-ghost cc-bg-ghost cc-button-large sidebar-item" id="sid-nouveautes" data-click="showPage('nouveautes'); fermerMenuMobile();">
+      <span class="s-icon">📰</span><span class="s-label">Nouveautés</span>
+    </button>
     <button class="cc-button-component cc-button-ghost cc-bg-ghost cc-button-large sidebar-item" id="sid-learn" data-click="sidebarNav('learn',this)">
       <span class="s-icon">📖</span><span class="s-label" data-i18n="nav.rules">Règles du jeu</span>
     </button>
@@ -4642,6 +4645,22 @@
     <div class="fr-only" style="font-size:13px;color:var(--muted);margin-bottom:20px">Tu n’as jamais joué ? Commence ici. Sept écrans, dans l’ordre : le but, les déplacements, la poussée, l’éjection, puis les trois idées qui font gagner. Chacun tient en deux minutes.</div>
     <div class="en-only" style="font-size:13px;color:var(--muted);margin-bottom:20px">Never played? Start here. Seven screens, in order: the goal, the moves, the push, the ejection, then the three ideas that win games. Each takes two minutes.</div>
     <div id="lecons-corps"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: NOUVEAUTES (v3.52)
+     Rempli par renderNouveautesPage() dans 67-nouveautes.js.
+     La liste vient de 67-nouveautes-liste.js, relevee dans CHANGELOG.md par
+     tools/nouveautes.js : rien n'est recopie a la main, rien ne peut deriver.
+══════════════════════════════════════════ -->
+<div class="page" id="page-nouveautes">
+  <div class="page-header" style="padding-bottom:32px">
+    <div class="section-label"><span class="fr-only">Le journal des versions</span><span class="en-only">The version log</span></div>
+    <h2>📰 <span class="fr-only">Nouveautés</span><span class="en-only">What&#39;s new</span></h2>
+  </div>
+  <div style="padding:0 60px 80px;max-width:860px">
+    <div id="nouv-corps"></div>
   </div>
 </div>
 

@@ -110,6 +110,8 @@ main/63-menu-categories.js
 main/64-calendrier.js
 main/65-badges-de-plus.js
 main/66-lecons.js
+main/67-nouveautes-liste.js
+main/67-nouveautes.js
 07z-fin-script-principal.part
 08-html.part
 09-script-tablebase.js

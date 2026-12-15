@@ -57,6 +57,7 @@ Toutes les pages du site, par leur identifiant dans `index.html`. **Cette liste 
 | `page-game` | Le plateau | La partie elle-même, avec l'Observatoire IA et l'analyse en direct. |
 | `page-campagne` | Campagne | Vingt-quatre adversaires nommés en quatre chapitres (v3.41). |
 | `page-lecons` | Sept leçons | Sept écrans de deux minutes pour qui n'a jamais joué (v3.46). |
+| `page-nouveautes` | Nouveautés | Le journal des versions, relevé dans `CHANGELOG.md` par `tools/nouveautes.js` (v3.52). |
 | `page-learn` | Règles du jeu | Les règles complètes, en référence. |
 | `page-academy` | Abalone Academy | Les leçons longues et la stratégie. |
 | `page-openings` | Ouvertures | L'arbre des ouvertures tiré des vraies parties. |

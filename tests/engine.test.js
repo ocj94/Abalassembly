@@ -6767,7 +6767,13 @@ test('v3.03 : les categories (trois, cinq en v3.04 : menu, galerie, fiches) et l
   assert.deepStrictEqual(groupes.map(m => (m[2].match(/<option /g) || []).length), [20, 40, 20, 24, 25]);
   // la galerie : un bouton par categorie ; et plus aucun « invente par Abalassembly » sur le site
   ['cat-compactes', 'cat-petits-groupes', 'cat-avance', 'cat-speed-run', 'cat-au-centre'].forEach(c => assert.ok(_SRC_INDEX.includes("filterVariants('" + c + "', event)"), c));
-  assert.ok(!/nventée?s? par Abalassembly|nventé par Abalassembly/.test(_SRC_INDEX), 'ancien credit');
+  /* v3.52 : le garde-fou vise ce que le SITE affirme aujourd'hui, pas son journal. La page
+     Nouveautés embarque les titres de CHANGELOG.md, dont celui de la v3.01 — « 60 départs
+     inventés par Abalassembly » — que la v3.03 a justement corrigé en créditant le LLM.
+     Effacer cette ligne du journal reviendrait à réécrire l'histoire ; on l'exclut du balayage. */
+  const _sansJournal = String(_SRC_INDEX).replace(/const NOUV_VERSIONS = \[[\s\S]*?\n\];/, '');
+  assert.ok(!/nventée?s? par Abalassembly|nventé par Abalassembly/.test(_sansJournal), 'ancien credit');
+  assert.ok(/nventés par Abalassembly/.test(_SRC_INDEX), 'le journal garde la trace du credit corrige en v3.03');
 });
 
 // ═══════════════════════════════════════════
@@ -7639,6 +7645,35 @@ test('v3.21, polices hebergees : plus aucun appel a Google Fonts (jeu, ecosystem
   assert.match(_SRC_INDEX, /\.outil-plateau canvas \{ width: 100%; height: auto; \}/);
   assert.ok((_SRC_INDEX.match(/class="outil-plateau"/g) || []).length === 2);
   assert.ok(_SRC_INDEX.lastIndexOf('.camera-layout { grid-template-columns: 1fr; }') > _SRC_INDEX.indexOf('.camera-layout {\n  min-height: 100vh'), 'la regle telephone vient apres la regle de base');
+});
+
+// ═══════════════════════════════════════════
+// v3.52 : la page Nouveautes est relevee dans le journal, jamais recopiee
+// ═══════════════════════════════════════════
+test('📰 Nouveautés : la liste est exactement ce que tools/nouveautes.js relève dans les deux journaux', () => {
+  const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..');
+  const N = require('../tools/nouveautes.js');
+  assert.strictEqual(fs.readFileSync(path.join(R, 'src', 'main', '67-nouveautes-liste.js'), 'utf8'), N.contenu(),
+    'node tools/nouveautes.js');
+
+  /* Et aucune version du journal ne peut disparaitre de la page : chacune est soit dans la
+     liste titree, soit dans les muettes du debut. C'est la lecon de la v3.49 — un chiffre
+     recopie derive, un chiffre releve ne peut pas. */
+  const src = fs.readFileSync(path.join(R, 'src', 'main', '67-nouveautes-liste.js'), 'utf8');
+  const titrees = JSON.parse(src.match(/const NOUV_VERSIONS = (\[[\s\S]*?\n\]);/)[1]).map(v => v[0]);
+  const muettes = JSON.parse(src.match(/const NOUV_MUETTES = (\[[^\]]*\]);/)[1]);
+  const journal = [...fs.readFileSync(path.join(R, 'CHANGELOG.md'), 'utf8').matchAll(/^## \[([^\]]+)\]/gm)].map(m => m[1]);
+  assert.deepStrictEqual(journal.filter(v => !titrees.includes(v) && !muettes.includes(v)), [],
+    'une version du journal ne figure nulle part sur la page');
+  assert.strictEqual(titrees.length + muettes.length, journal.length, 'aucune version en double');
+
+  // les deux journaux restent alignes : meme nombre de versions, meme ordre
+  const en = [...fs.readFileSync(path.join(R, 'CHANGELOG.en.md'), 'utf8').matchAll(/^## \[([^\]]+)\]/gm)].map(m => m[1]);
+  assert.deepStrictEqual(en, journal, 'CHANGELOG.en.md doit suivre CHANGELOG.md version pour version');
+
+  // la page existe et sait se remplir
+  assert.ok(_SRC_INDEX.includes('id="page-nouveautes"') && _SRC_INDEX.includes('id="nouv-corps"'), 'la page');
+  assert.ok(_SRC_INDEX.includes('function renderNouveautesPage'), 'le rendu');
 });
 
 test('v3.22, sans code dans le HTML : aucun gestionnaire en ligne, CSP sans unsafe-inline et empreintes justes, liste des actions a jour, interpreteur sur', () => {

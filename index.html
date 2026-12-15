@@ -20,7 +20,7 @@
 <!-- v2.96 : connect-src ouvert a playstrategy.org, et a lui seul. Les fonctions PlayStrategy (partie en direct,
      tournois, import par lien) etaient bloquees par cette regle depuis leur ajout ; le site n'y envoie qu'un pseudo
      ou un lien, en lecture seule. Si PlayStrategy refuse les requetes venant d'un autre site (CORS), le message le dit. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' blob: 'sha256-8STPnbw+E3XBBZTJlKw/YzNCMzYXmKRZpCk2DlyHjcE=' 'sha256-xrClgwYGFk8hhEGMu2u07LSxLn0oQO68guvmE6vMhXw=' 'sha256-HZyU3+0an9TgGloQr+5HE3QQ0KnxLRB2We/gOV57StA=' 'sha256-O/IupqYCkmzfgPXZuPJsYy7dFwvAWiOYXz2JQw1YPPY=' 'sha256-vPSSUR0q4b8wSgnee15gQgz67URxhHm4MgCgzbsfq2Q=' 'sha256-l+8IXMf8DU5SgvLOVQP3Yf8/vU6jr/z0Fms4QMYrWas='; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' https://playstrategy.org https://cdn.jsdelivr.net https://unpkg.com; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' blob: 'sha256-8STPnbw+E3XBBZTJlKw/YzNCMzYXmKRZpCk2DlyHjcE=' 'sha256-xrClgwYGFk8hhEGMu2u07LSxLn0oQO68guvmE6vMhXw=' 'sha256-HZyU3+0an9TgGloQr+5HE3QQ0KnxLRB2We/gOV57StA=' 'sha256-CEsRLM8z602qDiLgLk/EwYdAgnvDSEXqZLY2S2JNzDU=' 'sha256-vPSSUR0q4b8wSgnee15gQgz67URxhHm4MgCgzbsfq2Q=' 'sha256-l+8IXMf8DU5SgvLOVQP3Yf8/vU6jr/z0Fms4QMYrWas='; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' https://playstrategy.org https://cdn.jsdelivr.net https://unpkg.com; base-uri 'self'; form-action 'self'">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#151918">
@@ -2775,6 +2775,35 @@ body.kids-mode #bnav-settings { display: none !important; }
 .lec-barre { height:6px; background:var(--border); border-radius:99px; margin:11px 0 9px; overflow:hidden; }
 .lec-barre span { display:block; height:100%; background:var(--gold); border-radius:99px; }
 .lec-suite { font-size:13px; color:var(--muted); }
+/* ── Nouveautés (v3.52) : le journal des versions, relevé dans CHANGELOG.md ── */
+.nouv-intro { font-size:13px; color:var(--muted); margin:0 0 16px; line-height:1.55; }
+.nouv-filtres { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+.nouv-filtre { background:none; border:1px solid var(--border); border-radius:999px; color:var(--muted);
+  font-size:12.5px; padding:6px 14px; cursor:pointer; font-family:inherit; }
+.nouv-filtre:hover { border-color:var(--gold-dim); color:var(--text); }
+.nouv-filtre.nouv-actif { border-color:var(--gold); color:var(--gold); }
+.nouv-compte { opacity:.55; font-variant-numeric:tabular-nums; margin-left:3px; }
+.nouv-liste { list-style:none; margin:0; padding:0; }
+.nouv-serie { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+  margin:22px 0 9px; display:flex; align-items:center; gap:11px; }
+.nouv-serie:first-child { margin-top:0; }
+.nouv-serie span { flex:0 0 auto; }
+.nouv-serie::after { content:''; flex:1 1 auto; height:1px; background:var(--border); }
+.nouv-ligne { display:grid; grid-template-columns:62px 1fr; gap:4px 12px; align-items:baseline;
+  padding:7px 0; border-bottom:1px solid var(--border); }
+.nouv-ligne:last-child { border-bottom:none; }
+.nouv-version { font-variant-numeric:tabular-nums; font-size:12px; color:var(--gold-dim);
+  text-decoration:none; border-bottom:1px dotted transparent; }
+.nouv-version:hover { color:var(--gold); border-bottom-color:var(--gold-dim); }
+.nouv-titre { font-size:13.5px; line-height:1.5; }
+.nouv-capot .nouv-titre { color:var(--muted); }
+.nouv-etiq { font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; border:1px solid var(--border);
+  border-radius:4px; padding:1px 5px; color:var(--muted); white-space:nowrap; }
+.nouv-plus { margin-top:24px; width:100%; }
+.nouv-pied { font-size:12px; color:var(--muted); margin-top:26px; line-height:1.55; }
+.nouv-pied a { color:var(--gold); }
+@media (max-width:600px){ .nouv-ligne { grid-template-columns:1fr; gap:2px; } }
+
 .lec-liste { display:flex; flex-direction:column; gap:9px; }
 .lec-carte { display:grid; grid-template-columns:30px 1fr; gap:4px 10px; align-items:baseline;
   border:1px solid var(--border); border-radius:10px; padding:11px 13px; cursor:pointer; }
@@ -3879,6 +3908,9 @@ if (currentLang() === 'EN') { try { _i18nAppliquerTout('EN'); } catch (e) {} }
     </button>
     <button class="cc-button-component cc-button-ghost cc-bg-ghost cc-button-large sidebar-item" id="sid-lecons" data-click="showPage('lecons'); fermerMenuMobile();">
       <span class="s-icon">🎓</span><span class="s-label">Sept leçons</span>
+    </button>
+    <button class="cc-button-component cc-button-ghost cc-bg-ghost cc-button-large sidebar-item" id="sid-nouveautes" data-click="showPage('nouveautes'); fermerMenuMobile();">
+      <span class="s-icon">📰</span><span class="s-label">Nouveautés</span>
     </button>
     <button class="cc-button-component cc-button-ghost cc-bg-ghost cc-button-large sidebar-item" id="sid-learn" data-click="sidebarNav('learn',this)">
       <span class="s-icon">📖</span><span class="s-label" data-i18n="nav.rules">Règles du jeu</span>
@@ -8396,6 +8428,22 @@ if (currentLang() === 'EN') { try { _i18nAppliquerTout('EN'); } catch (e) {} }
 </div>
 
 <!-- ══════════════════════════════════════════
+     PAGE: NOUVEAUTES (v3.52)
+     Rempli par renderNouveautesPage() dans 67-nouveautes.js.
+     La liste vient de 67-nouveautes-liste.js, relevee dans CHANGELOG.md par
+     tools/nouveautes.js : rien n'est recopie a la main, rien ne peut deriver.
+══════════════════════════════════════════ -->
+<div class="page" id="page-nouveautes">
+  <div class="page-header" style="padding-bottom:32px">
+    <div class="section-label"><span class="fr-only">Le journal des versions</span><span class="en-only">The version log</span></div>
+    <h2>📰 <span class="fr-only">Nouveautés</span><span class="en-only">What&#39;s new</span></h2>
+  </div>
+  <div style="padding:0 60px 80px;max-width:860px">
+    <div id="nouv-corps"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
      PAGE: LE CALENDRIER (v3.44)
      Jours en colonnes, heures en lignes. Rempli par renderCalendrierPage().
 ══════════════════════════════════════════ -->
@@ -9269,7 +9317,7 @@ if (currentLang() === 'EN') { try { _i18nAppliquerTout('EN'); } catch (e) {} }
    version nulle part sur le site avant -- seul GitHub (releases/wiki)
    la tracait, invisible pour qui n'y va jamais. Signale par ocj94.
 ═══════════════════════════════════════════ */
-const APP_VERSION = 'v3.51';
+const APP_VERSION = 'v3.52';
 /* v3.49 : le poids du fichier, ecrit par tools/build.js apres l'assemblage.
    Il etait ecrit a la main dans la fiche pour IA, et il annoncait 7,7 Mo quand
    le fichier en faisait 11,0 : trois relectures d'architecture n'avaient pas
@@ -9278,7 +9326,7 @@ const APP_VERSION = 'v3.51';
    substitution ne change pas la taille qu'elle annonce. Hors build (dans les
    sources, dans les tests), la valeur n'est pas un nombre : ce qui l'affiche
    doit le prevoir. */
-const APP_POIDS = Number('011598093');
+const APP_POIDS = Number('011620108');
 (function(){
   const el = document.getElementById('app-version-tag');
   if (el) el.textContent = APP_VERSION;
@@ -9922,7 +9970,7 @@ function basculerIndicesCoups(el) { showMoveHints = el.checked; if (typeof drawB
 function basculerTraductionChat(el) { interrupteurCouleur(el); showToast(el.checked ? '🌐 Traduction automatique activée' : 'Traduction désactivée'); }
 function viderHistoriqueConfirme() { if (confirm('Effacer tout l\'historique de parties ? Irréversible.')) { clearGameHistory(); _renderHistoryList(); } }
 function setA11yNombre(cle, valeur) { setA11y(cle, parseFloat(valeur)); }
-/* Généré par tools/actions.js : ne pas modifier à la main. 480 actions.
+/* Généré par tools/actions.js : ne pas modifier à la main. 482 actions.
    Les seules fonctions que les attributs data-click, data-change… peuvent appeler
    (src/main/00a-actions.js). Chaque entrée renvoie la fonction au moment du clic. */
 const _ACTIONS = {
@@ -10166,6 +10214,8 @@ const _ACTIONS = {
   naviguerCoups: function () { return naviguerCoups; },
   nextPuzzle: function () { return nextPuzzle; },
   notifPrefsChange: function () { return notifPrefsChange; },
+  nouvFiltrer: function () { return nouvFiltrer; },
+  nouvPlus: function () { return nouvPlus; },
   obsArbreEtape: function () { return obsArbreEtape; },
   obsArbreVue: function () { return obsArbreVue; },
   obsBasculer: function () { return obsBasculer; },
@@ -35405,6 +35455,7 @@ function showPage(name) {
     campagne:   function(){ if (typeof renderCampagnePage === 'function') renderCampagnePage(); },
     calendrier: function(){ if (typeof renderCalendrierPage === 'function') renderCalendrierPage(); },
     lecons:     function(){ if (typeof renderLeconsPage === 'function') renderLeconsPage(); },
+    nouveautes: function(){ if (typeof renderNouveautesPage === 'function') renderNouveautesPage(); },
     plateau:    function(){ if (typeof renderPlateauPage === 'function') renderPlateauPage(); },
     archi:      function(){ if (typeof renderArchiPage === 'function') renderArchiPage(); },
     compare:    function(){ renderCompare(); },
@@ -44545,7 +44596,7 @@ function _sbRepereFinDePartie(winner, moi, deuxJoueurs){
 
 // [page (ou fenetre du menu), adresse en francais, adresse en anglais] -- dans l'ordre du menu
 const ADRESSES_PAGES = [
-  ['home', 'accueil', 'home'], ['setup', 'jouer', 'play'], ['game', 'partie', 'game'], ['historique', 'historique', 'history'], ['campagne', 'campagne', 'campaign'], ['calendrier', 'calendrier', 'calendar'], ['lecons', 'lecons', 'lessons'],
+  ['home', 'accueil', 'home'], ['setup', 'jouer', 'play'], ['game', 'partie', 'game'], ['historique', 'historique', 'history'], ['campagne', 'campagne', 'campaign'], ['calendrier', 'calendrier', 'calendar'], ['lecons', 'lecons', 'lessons'], ['nouveautes', 'nouveautes', 'whats-new'],
   ['corpusstats', 'corpus', 'corpus'], ['import', 'importer', 'import'], ['puzzles', 'problemes', 'puzzles'], ['editor', 'editeur', 'editor'],
   ['variants', 'variantes', 'variants'],
   ['aide', 'aide', 'help'], ['learn', 'regles', 'rules'], ['plateau', 'plateau', 'real-board'], ['academy', 'academy', 'academy'],
@@ -53670,7 +53721,7 @@ const MENU_CATS = [
   { id: 'problemes', fr: 'Problèmes', en: 'Puzzles',
     items: ['sid-puzzles', 'sid-tablebase', 'sid-gym', 'sid-editor'] },
   { id: 'apprendre', fr: 'Apprendre', en: 'Learn',
-    items: ['sid-lecons', 'sid-learn', 'sid-academy', 'sid-openings', 'sid-plateau', 'sid-formateurs', 'sid-aide'] },
+    items: ['sid-lecons', 'sid-learn', 'sid-academy', 'sid-openings', 'sid-plateau', 'sid-formateurs', 'sid-aide', 'sid-nouveautes'] },
   { id: 'analyser', fr: 'Analyser', en: 'Analyse',
     items: ['sid-analysis', 'sid-stats', 'sid-calendrier', 'sid-corpusstats', 'sid-library', 'sid-camera'] },
   { id: 'explorer', fr: 'Explorer', en: 'Explore',
@@ -54388,6 +54439,219 @@ function leconsHtml() {
 function renderLeconsPage() {
   const hote = document.getElementById('lecons-corps');
   if (hote) hote.innerHTML = leconsHtml();
+}
+/* Généré par tools/nouveautes.js : ne pas modifier à la main. 109 versions, 96 avec un titre.
+   Relevé dans CHANGELOG.md et CHANGELOG.en.md : [version, titre, title, étiquette, pour le joueur].
+   Le dernier champ vaut 1 quand la version change quelque chose que le joueur voit, 0 quand
+   elle touche à la sécurité, aux tests, à la documentation ou à l’outillage du dépôt. */
+const NOUV_VERSIONS = [
+  ["v3.51","Le championnat du monde entre dans le corpus","The world championship enters the corpus","",1],
+  ["v3.50","Deux planches de plus, et le blueprint en PDF","Two more sheets, and the blueprint as a PDF","",0],
+  ["v3.49","Le blueprint remis à jour — et empêché de dériver","The blueprint brought up to date — and stopped from drifting","",0],
+  ["v3.48","Les noms d'un fichier importé ne sont plus du texte libre","Player names from an imported file are no longer free text","",1],
+  ["v3.47","Deux filets contre les secrets poussés","Two nets against pushed secrets","",0],
+  ["v3.46","Sept leçons de deux minutes","Seven two-minute lessons","",1],
+  ["v3.45","Neuf badges de plus — vingt en tout","Nine more badges — twenty in all","",1],
+  ["v3.44","Le calendrier","The calendar","",1],
+  ["v3.43","Le menu en catégories","The menu in categories","",1],
+  ["v3.42","La voix des coups","Move announcements","",1],
+  ["v3.41","La campagne","The campaign","",1],
+  ["v3.40","Cartes des données : les vues en plusieurs dimensions","Data maps: multi-dimensional views","",1],
+  ["v3.39","Statistiques du jeu : cinq cartes de plus","Game statistics: five more cards","",1],
+  ["v3.38","Mes statistiques : quatre lectures de plus","My statistics: four more readings","",1],
+  ["v3.37","Labo : cinq lectures du journal des parties","Lab: five readings of the game journal","",1],
+  ["v3.36","Observatoire IA : un onglet « Statistiques » sur la partie en cours","AI Observatory: a \"Statistics\" tab on the game in progress","",1],
+  ["v3.35","Sécurité : corrections de l'audit du 15 novembre 2026 (site)","Security: fixes from the 15 November 2026 audit (site)","",0],
+  ["v3.34","Les parties importées ou suivies en direct entrent dans le corpus (de cet appareil)","Imported or live-followed games join the corpus (on this device)","",1],
+  ["v3.33","Les 15 parties amicales PlayStrategy entrent dans le corpus","The 15 casual PlayStrategy games join the corpus","",1],
+  ["v3.32","Quatre parties PlayStrategy des 28 et 29 mai 2025, toujours en attente du recalcul","Four PlayStrategy games from 28 and 29 May 2025, still waiting for the recomputation","",1],
+  ["v3.31","Trois parties PlayStrategy du 28 mai 2025, toujours en attente du recalcul","Three PlayStrategy games from 28 May 2025, still waiting for the recomputation","",1],
+  ["v3.30","Trois parties PlayStrategy de 2025, toujours en attente du recalcul","Three PlayStrategy games from 2025, still waiting for the recomputation","",1],
+  ["v3.29","Quatre parties PlayStrategy de plus, toujours en attente du recalcul","Four more PlayStrategy games, still waiting for the recomputation","",1],
+  ["v3.28","Une partie PlayStrategy de plus, en attente du recalcul des banques","One more PlayStrategy game, waiting for the data banks to be recomputed","",1],
+  ["v3.27","Les cartes des données : nuages de points en couleur, en 2D ou en 3D","Data maps: coloured clouds of points, in 2D or 3D","",1],
+  ["v3.26","RGPD : ne garder que les données utiles, et un droit d'opposition pour les joueurs publiés","GDPR: keep only useful data, and a right to object for published players","",1],
+  ["v3.25","Accessibilité : contrastes, plateaux nommés, tout le site au clavier","Accessibility: contrast, named boards, the whole site by keyboard","",1],
+  ["v3.24","Auto-jeu : la base de positions d'un réseau de neurones « en ombre »","Self-play: the position database of a \"shadow\" neural network","",1],
+  ["v3.23","Bande vide en haut des pages, bandeau de langue, filtre du Musée","Empty band at the top of pages, language banner, Museum filter","",1],
+  ["v3.22","Plus aucun code dans le HTML : la CSP protège vraiment","No more code in the HTML: the CSP really protects","",0],
+  ["v3.21","Plus de Google Fonts, téléphone et accessibilité","No more Google Fonts, phone and accessibility","",1],
+  ["v3.20","Gym Cerveau : l'exercice sur sa propre vue, lancé par « Démarrer »","Brain Gym: the exercise on its own view, started with \"Start\"","",1],
+  ["v3.19","Protection anti-robot du serveur, sans service tiers","Server bot protection, with no third-party service","",1],
+  ["v3.18","Réseau de calcul : un ordonnanceur, des exécutants branchables","Compute network: a scheduler, pluggable executors","",1],
+  ["v3.17","Observatoire IA — l'arbre de recherche dessiné","AI Observatory — the search tree, drawn","",1],
+  ["v3.16","Sécurité — bibliothèques vérifiées, SheetJS isolé, versions vérifiables","Security — verified libraries, isolated SheetJS, verifiable versions","",0],
+  ["v3.15","l'Observatoire IA dans la colonne de droite","the AI Observatory in the right-hand column","changement",1],
+  ["v3.14","« L'IA réfléchit… » dans la barre du joueur","\"AI is thinking…\" in the player's bar","changement",1],
+  ["v3.13","l'Observatoire et le Labo s'échangent leurs données","the Observatory and the Lab share their data","ajout",1],
+  ["v3.12","Observatoire IA : carte de chaleur, aperçu au survol, vraie pause","AI Observatory: heat map, preview on hover, real pause","ajout",1],
+  ["v3.11","la mémoire de l'IA confondait les deux camps","the AI's memory mixed up the two sides","correction",1],
+  ["v3.10","une documentation illustrée de l'analyse","illustrated analysis documentation","ajout",1],
+  ["v3.09","l'Observatoire IA, d'après les maquettes « HUD », « timeline » et « courbe par profondeur »","the AI Observatory, from the \"HUD\", \"timeline\" and \"score by depth\" mock-ups","ajout",1],
+  ["v3.08","l'Observatoire IA, d'après les maquettes « journal » et « délibération »","the AI Observatory, from the \"log\" and \"deliberation\" mock-ups","ajout",1],
+  ["v3.07","l'Observatoire IA, d'après la maquette « plateau + choix de l'algo »","the AI Observatory, from the \"board + engine choices\" mock-up","ajout",1],
+  ["v3.06","l'Observatoire IA, d'après les maquettes de l'auteur","the AI Observatory, from the author's mock-ups","ajout",1],
+  ["v3.05","Corrigé après publication","Fixed after release","",1],
+  ["v3.04","Speed run et Au centre, 49 départs","Speed run and In the centre, 49 starts","ajout",1],
+  ["v3.03","trois catégories, et le nom de qui les a générés","three categories, and who generated them","changement",1],
+  ["v3.02","les Blancs prennent de l'avance","White gets a head start","ajout",1],
+  ["v3.01","60 départs inventés par Abalassembly","60 starting positions invented by Abalassembly","ajout",1],
+  ["v3.00","les grands nombres de l'Abalone","Abalone's big numbers","ajout",1],
+  ["v2.99","vie privée","privacy","correction",1],
+  ["v2.98","la notation de Saab : le code de position de KAAH et KAAWA","Saab's notation: the KAAH and KAAWA position code","ajout",1],
+  ["v2.97","les notations de Marc Ghigou, et le principe de Michael Frank","Marc Ghigou's notations, and Michael Frank's principle","ajout",1],
+  ["v2.96","la page Architecture remise à jour","the Architecture page brought up to date","changement",1],
+  ["v2.95","tout ce qui existe autour du jeu","everything that exists around the game","ajout",1],
+  ["v2.94","The Arrow, grâce à Wikipédia","The Arrow, thanks to Wikipedia","ajout",1],
+  ["v2.93","36 positions de départ, de 23 à 59","36 starting positions, from 23 to 59","ajout",1],
+  ["v2.92","les deux plus anciennes parties de MiGs","the two oldest MiGs games","ajout",1],
+  ["v2.91","humains et programmes","humans and programs","ajout",1],
+  ["v2.90","une 38e partie de MiGs citée par le blog","a 38th MiGs game cited by the blog","ajout",1],
+  ["v2.89","12 parties de MiGs citées par le blog, de plus","12 more MiGs games cited by the blog","ajout",1],
+  ["v2.88","l'auteur signe ocj94, partout","the author signs ocj94, everywhere","changement",0],
+  ["v2.87","les parties de MiGs citées par le blog, gardées en trace","the MiGs games cited by the blog, kept as a trace","ajout",1],
+  ["v2.86","la matrice des 12 dimensions, les dimensions au fil de la partie, le point de non-retour","the matrix of the 12 dimensions, the dimensions through the game, the point of no return","ajout",1],
+  ["v2.85","Mes statistiques : la colonne « les gagnants » et les coups d'une seule bille, comme sur Board Game Arena","My statistics: the \"winners\" column and single-marble moves, as on Board Game Arena","ajout",1],
+  ["v2.84","les positions critiques","critical positions","ajout",1],
+  ["v2.83","temps morts, sortie du corpus, positions déjà vues, billes seules, contacts, ce qui se dégrade avant une bille perdue","quiet stretches, leaving the corpus, positions already seen, lone marbles, contacts, what deteriorates before a lost marble","ajout",1],
+  ["v2.82","l'échec intermittent des tests, trouvé : une partie réimportée pouvait disparaître à la synchro","the intermittent test failure, found: a re-imported game could vanish on sync","correction",0],
+  ["v2.81","l'avantage du trait par disposition, le jeu au fil des années, la première poussée de chaque type, les positions répétées, les coups possibles","the first-move advantage by layout, the game over the years, the first push of each kind, repeated positions, possible moves","ajout",1],
+  ["v2.80","l'explorateur d'ouvertures du corpus, les types de poussée, la longueur selon le premier coup","the corpus opening explorer, push types, game length by first move","ajout",1],
+  ["v2.79","tes billes offertes et ta conversion de l'avance, face aux vrais joueurs","your offered marbles and your lead conversion, against real players","ajout",1],
+  ["v2.78","la qualité des coups des vrais joueurs","the quality of real players' moves","ajout",1],
+  ["v2.77","des statistiques du corpus plus fiables, et l'explorateur des scores","more reliable corpus statistics, and the score explorer","ajout",1],
+  ["v2.76","le Labo part des poids Texel","the Lab starts from the Texel weights","changement",1],
+  ["v2.75","à partir du niveau 4, une IA réglée sur les vraies parties","from level 4, an AI tuned on real games","changement",1],
+  ["v2.74","la page Statistiques du jeu en anglais","the Game statistics page in English","correction",1],
+  ["v2.73","Mes statistiques et le Profil, filtrés et en graphiques","My statistics and the Profile, filtered and in charts","ajout",1],
+  ["v2.72","les Statistiques du jeu, filtrées et en graphiques","Game statistics, filtered and in charts","ajout",1],
+  ["v2.71","le Labo en graphiques et en réglages","the Lab in charts and settings","ajout",1],
+  ["v2.70","le Labo IA, six outils de plus","the AI Lab, six more tools","ajout",1],
+  ["v2.69","synchroniser mes appareils","sync my devices","ajout",1],
+  ["v2.68","les parties importées dans l'historique","games imported into the history","correction",1],
+  ["v2.66","la page Architecture, remise à jour","the Architecture page, brought up to date","correction",0],
+  ["v2.65","à quel coup tombent les billes, toutes les billes","when the marbles fall, every marble","ajout",1],
+  ["v2.64","une adresse par page","one address per page","ajout",1],
+  ["v2.63","les billes qui tombent, ce qui fait gagner, comment jouent les vrais joueurs","falling marbles, what wins games, how real players play","ajout",1],
+  ["v2.62","« Sur un vrai plateau » commence à 3 ans, pas avant","\"On a real board\" starts at age 3, not before","changement",1],
+  ["v2.61","« Apprendre sur un vrai plateau », pour les tout-petits","\"Learning on a real board\", for toddlers","ajout",1],
+  ["v2.60","l'IA ne fait plus d'allers-retours en début de partie","the AI no longer goes back and forth in the opening","correction",1],
+  ["v2.59","comprendre les 12 dimensions, page Statistiques du jeu","understanding the 12 dimensions, Game statistics page","ajout",1],
+  ["v2.58","Liste et Commentaires de la partie, comme dans Uncle Lolo's Abalone","the game's List and Comments, as in Uncle Lolo's Abalone","ajout",1],
+  ["v2.57","le Défi du jour #N","Daily puzzle #N","ajout",1],
+  ["v2.56","le site en anglais","the site in English","ajout",1],
+  ["v2.55","rien d'inventé sur le site","nothing made up on the site","correction",1]
+];
+
+/* Les plus vieilles versions du journal n’ont pas de titre de section : elles sont groupées
+   en une seule ligne sur la page, avec un lien vers le journal complet. */
+const NOUV_MUETTES = ["v2.67","v2.54","v2.53","v2.52","v2.51","v2.50","v2.49","v2.48","v2.47","v2.46","v2.45","v2.44","v2.43"];
+/* ═══════════════════════════════════════════
+   NOUVEAUTÉS  (v3.52)
+   Demande d'ocj94 : « peux-tu créer un changelog pour mon site ».
+   Le journal existait déjà — CHANGELOG.md, 186 Ko, tenu depuis la v2.43 — mais
+   aucune des quarante pages ne le montrait. Tout cet historique ne vivait que
+   dans le dépôt, lisible seulement par qui sait ouvrir GitHub.
+
+   La page n'est pas écrite à la main : src/main/67-nouveautes-liste.js est
+   relevé dans les deux journaux par tools/nouveautes.js, et un test refait le
+   relevé pour comparer. C'est la leçon de la v3.49, où le poids du fichier
+   annoncé sur le blueprint n'était plus le bon depuis des mois : un chiffre
+   recopié dérive, un chiffre relevé ne peut pas.
+
+   Deux colonnes, parce que les deux publics ne sont pas les mêmes :
+   « Ce qui change pour toi » pour qui joue, « Sous le capot » pour la sécurité,
+   les tests et l'outillage. Le tri vit dans le générateur, pas ici.
+═══════════════════════════════════════════ */
+
+const NOUV_PAR_PAGE = 24;          // on en montre deux douzaines, le reste au bouton
+let _nouvFiltre = 'toi';           // 'toi' | 'capot' | 'tout'
+let _nouvVues = NOUV_PAR_PAGE;
+
+function _nouvT(fr, en) { return (typeof _tr === 'function') ? _tr(fr, en) : fr; }
+function _nouvE(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+/* Le lien vers le détail : l'ancre que GitHub fabrique pour « ## [v3.51] ».
+   Il met en minuscules, enlève les crochets et remplace le point par rien. */
+function nouvAncre(version) {
+  return 'https://github.com/ocj94/Abalassembly/blob/main/CHANGELOG.md#'
+    + String(version).toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+function nouvListe() {
+  if (_nouvFiltre === 'tout') return NOUV_VERSIONS;
+  const veut = _nouvFiltre === 'toi' ? 1 : 0;
+  return NOUV_VERSIONS.filter(function (v) { return v[4] === veut; });
+}
+
+/* « v3.51 » → « 3.5 », pour regrouper les versions d'une même série. */
+function nouvSerie(version) {
+  const m = String(version).match(/^v?(\d+)\.(\d)/);
+  return m ? m[1] + '.' + m[2] : '';
+}
+
+const _NOUV_ETIQ = {
+  ajout:       ['ajout', 'added'],
+  correction:  ['correction', 'fixed'],
+  changement:  ['changement', 'changed']
+};
+
+function nouvHtml() {
+  const liste = nouvListe();
+  const montrees = liste.slice(0, _nouvVues);
+  const nToi = NOUV_VERSIONS.filter(function (v) { return v[4] === 1; }).length;
+  const nCapot = NOUV_VERSIONS.length - nToi;
+
+  let h = '<div class="nouv-tete">';
+  h += '<p class="nouv-intro">' + _nouvT(
+    'Tout ce qui a changé depuis la première version, de la plus récente à la plus ancienne. Chaque ligne renvoie au détail complet sur GitHub.',
+    'Everything that has changed since the first version, newest first. Each line links to the full detail on GitHub.') + '</p>';
+
+  h += '<div class="nouv-filtres" role="tablist">';
+  [['toi', _nouvT('Ce qui change pour toi', 'What changes for you'), nToi],
+   ['capot', _nouvT('Sous le capot', 'Under the hood'), nCapot],
+   ['tout', _nouvT('Tout', 'Everything'), NOUV_VERSIONS.length]].forEach(function (f) {
+    h += '<button class="nouv-filtre' + (_nouvFiltre === f[0] ? ' nouv-actif' : '') + '"'
+      + ' role="tab" aria-selected="' + (_nouvFiltre === f[0] ? 'true' : 'false') + '"'
+      + ' data-click="nouvFiltrer(\'' + f[0] + '\')">' + _nouvE(f[1])
+      + ' <span class="nouv-compte">' + f[2] + '</span></button>';
+  });
+  h += '</div></div>';
+
+  h += '<ol class="nouv-liste">';
+  let serie = '';
+  montrees.forEach(function (v) {
+    const s = nouvSerie(v[0]);
+    if (s !== serie) { serie = s; h += '<li class="nouv-serie"><span>v' + _nouvE(s) + '</span></li>'; }
+    const etiq = _NOUV_ETIQ[v[3]];
+    h += '<li class="nouv-ligne' + (v[4] ? '' : ' nouv-capot') + '">';
+    h += '<a class="nouv-version" href="' + nouvAncre(v[0]) + '" target="_blank" rel="noopener noreferrer">' + _nouvE(v[0]) + '</a>';
+    h += '<span class="nouv-titre">';
+    if (etiq) h += '<span class="nouv-etiq nouv-etiq-' + v[3] + '">' + _nouvE(_nouvT(etiq[0], etiq[1])) + '</span> ';
+    h += _nouvE(_nouvT(v[1], v[2])) + '</span></li>';
+  });
+  h += '</ol>';
+
+  if (_nouvVues < liste.length) {
+    h += '<button class="btn-xl outline nouv-plus" data-click="nouvPlus()">'
+      + _nouvT('Voir les ', 'Show the next ') + Math.min(NOUV_PAR_PAGE, liste.length - _nouvVues)
+      + _nouvT(' versions suivantes', ' versions') + '</button>';
+  }
+
+  h += '<p class="nouv-pied">' + _nouvT(
+      'Les ' + NOUV_MUETTES.length + ' premières versions du journal, de ' + NOUV_MUETTES[NOUV_MUETTES.length - 1] + ' à ' + NOUV_MUETTES[0] + ', n’ont pas de titre de section : elles sont dans le journal complet.',
+      'The first ' + NOUV_MUETTES.length + ' versions, from ' + NOUV_MUETTES[NOUV_MUETTES.length - 1] + ' to ' + NOUV_MUETTES[0] + ', carry no section title: they are in the full changelog.')
+    + ' <a href="https://github.com/ocj94/Abalassembly/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">'
+    + _nouvT('Lire le journal complet', 'Read the full changelog') + '</a>.</p>';
+  return h;
+}
+
+function nouvFiltrer(f) { _nouvFiltre = f; _nouvVues = NOUV_PAR_PAGE; renderNouveautesPage(); }
+function nouvPlus() { _nouvVues += NOUV_PAR_PAGE; renderNouveautesPage(); }
+
+function renderNouveautesPage() {
+  const hote = document.getElementById('nouv-corps');
+  if (hote) hote.innerHTML = nouvHtml();
 }
 <!-- fin du script principal (src/main/*.js) : une piece a part, pour qu'aucun module ne la porte (v3.27) -->
 </script>

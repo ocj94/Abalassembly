@@ -2631,6 +2631,35 @@ body.kids-mode #bnav-settings { display: none !important; }
 .lec-barre { height:6px; background:var(--border); border-radius:99px; margin:11px 0 9px; overflow:hidden; }
 .lec-barre span { display:block; height:100%; background:var(--gold); border-radius:99px; }
 .lec-suite { font-size:13px; color:var(--muted); }
+/* ── Nouveautés (v3.52) : le journal des versions, relevé dans CHANGELOG.md ── */
+.nouv-intro { font-size:13px; color:var(--muted); margin:0 0 16px; line-height:1.55; }
+.nouv-filtres { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+.nouv-filtre { background:none; border:1px solid var(--border); border-radius:999px; color:var(--muted);
+  font-size:12.5px; padding:6px 14px; cursor:pointer; font-family:inherit; }
+.nouv-filtre:hover { border-color:var(--gold-dim); color:var(--text); }
+.nouv-filtre.nouv-actif { border-color:var(--gold); color:var(--gold); }
+.nouv-compte { opacity:.55; font-variant-numeric:tabular-nums; margin-left:3px; }
+.nouv-liste { list-style:none; margin:0; padding:0; }
+.nouv-serie { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+  margin:22px 0 9px; display:flex; align-items:center; gap:11px; }
+.nouv-serie:first-child { margin-top:0; }
+.nouv-serie span { flex:0 0 auto; }
+.nouv-serie::after { content:''; flex:1 1 auto; height:1px; background:var(--border); }
+.nouv-ligne { display:grid; grid-template-columns:62px 1fr; gap:4px 12px; align-items:baseline;
+  padding:7px 0; border-bottom:1px solid var(--border); }
+.nouv-ligne:last-child { border-bottom:none; }
+.nouv-version { font-variant-numeric:tabular-nums; font-size:12px; color:var(--gold-dim);
+  text-decoration:none; border-bottom:1px dotted transparent; }
+.nouv-version:hover { color:var(--gold); border-bottom-color:var(--gold-dim); }
+.nouv-titre { font-size:13.5px; line-height:1.5; }
+.nouv-capot .nouv-titre { color:var(--muted); }
+.nouv-etiq { font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; border:1px solid var(--border);
+  border-radius:4px; padding:1px 5px; color:var(--muted); white-space:nowrap; }
+.nouv-plus { margin-top:24px; width:100%; }
+.nouv-pied { font-size:12px; color:var(--muted); margin-top:26px; line-height:1.55; }
+.nouv-pied a { color:var(--gold); }
+@media (max-width:600px){ .nouv-ligne { grid-template-columns:1fr; gap:2px; } }
+
 .lec-liste { display:flex; flex-direction:column; gap:9px; }
 .lec-carte { display:grid; grid-template-columns:30px 1fr; gap:4px 10px; align-items:baseline;
   border:1px solid var(--border); border-radius:10px; padding:11px 13px; cursor:pointer; }
