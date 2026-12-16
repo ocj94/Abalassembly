@@ -7650,6 +7650,51 @@ test('v3.21, polices hebergees : plus aucun appel a Google Fonts (jeu, ecosystem
 // ═══════════════════════════════════════════
 // v3.52 : la page Nouveautes est relevee dans le journal, jamais recopiee
 // ═══════════════════════════════════════════
+// v3.52 : la page Les chiffres ne recite rien, elle lit le site
+// ═══════════════════════════════════════════
+test('📊 Les chiffres : chaque plan lit une source vivante, aucun nombre n\u2019est ecrit dans le module', () => {
+  const fs = require('fs'), path = require('path');
+  const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'main', '68-chiffres-animes.js'), 'utf8');
+
+  /* Le coeur du dispositif : les huit plans se construisent depuis le site lui-meme. Si un
+     chiffre etait recopie ici, la page mentirait des la version suivante — c'est exactement ce
+     qui etait arrive au poids du fichier sur le blueprint avant la v3.49. */
+  ['_sbBanques', 'ARCHI_CHIFFRES', 'LAB_CFG_DEFAULT', 'APP_POIDS', 'LAYOUTS'].forEach(s =>
+    assert.ok(src.includes(s), 'la page doit lire ' + s));
+
+  /* Aucun grand nombre en dur dans le code du module : les seuls chiffres admis sont les
+     constantes d'affichage (durees, rayons, coordonnees du dessin), toutes inferieures a 1000. */
+  const code = src.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, '');          // sans les commentaires
+  /* Seuls deux grands nombres sont admis : la duree d'un plan (7000 ms) et la conversion
+     octets -> Mo (104857,6). Tout le reste doit venir des donnees embarquees. */
+  const ADMIS = ['7000', '104857'];
+  const gros = (code.match(/(?<![\d.])\d{4,}\b/g) || []).filter(x => ADMIS.indexOf(x) < 0);
+  assert.deepStrictEqual(gros, [],
+    'nombre ecrit en dur dans 68-chiffres-animes.js : il doit venir des donnees');
+
+  // les plans se construisent, et leurs chiffres sont ceux du site
+  const plans = ctx.chifPlans();
+  assert.ok(plans.length >= 6, 'au moins six plans, obtenu ' + plans.length);
+  const parCle = {}; plans.forEach(p => { parCle[p.cle] = p; });
+  const B = ctx._sbBanques().map(b => b.length);
+  const A = JSON.parse(JSON.stringify(_r60('ARCHI_CHIFFRES')));
+  assert.strictEqual(parCle.corpus.chiffre, B.reduce((a, b) => a + b, 0), 'le total du corpus');
+  assert.strictEqual(parCle.empreintes.chiffre, A.empreintes, 'les empreintes');
+  assert.strictEqual(parCle.tables.chiffre, A.positions4v2, 'les positions des tables de finale');
+  assert.deepStrictEqual(parCle.sources.barres.map(b => b[1]), B, 'les quatre banques, dans l\u2019ordre');
+
+  // chaque plan a un titre, une unite et une phrase : pas de plan a moitie ecrit
+  plans.forEach(p => {
+    assert.ok(p.titre && p.unite && p.dessous, p.cle + ' : titre, unite et phrase');
+    assert.ok(typeof p.chiffre === 'number' && isFinite(p.chiffre), p.cle + ' : un nombre');
+  });
+
+  // la page existe, et le mouvement reduit est prevu
+  assert.ok(_SRC_INDEX.includes('id="page-chiffres"') && _SRC_INDEX.includes('id="chif-corps"'), 'la page');
+  assert.ok(src.includes('prefers-reduced-motion'), 'le mouvement reduit');
+});
+
+// ═══════════════════════════════════════════
 test('📰 Nouveautés : la liste est exactement ce que tools/nouveautes.js relève dans les deux journaux', () => {
   const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..');
   const N = require('../tools/nouveautes.js');

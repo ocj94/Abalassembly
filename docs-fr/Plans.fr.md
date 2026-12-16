@@ -58,6 +58,7 @@ Toutes les pages du site, par leur identifiant dans `index.html`. **Cette liste 
 | `page-campagne` | Campagne | Vingt-quatre adversaires nommés en quatre chapitres (v3.41). |
 | `page-lecons` | Sept leçons | Sept écrans de deux minutes pour qui n'a jamais joué (v3.46). |
 | `page-nouveautes` | Nouveautés | Le journal des versions, relevé dans `CHANGELOG.md` par `tools/nouveautes.js` (v3.52). |
+| `page-chiffres` | Les chiffres | Huit plans enchaînés, un chiffre par plan, tous lus dans les données embarquées au rendu (v3.52). |
 | `page-learn` | Règles du jeu | Les règles complètes, en référence. |
 | `page-academy` | Abalone Academy | Les leçons longues et la stratégie. |
 | `page-openings` | Ouvertures | L'arbre des ouvertures tiré des vraies parties. |

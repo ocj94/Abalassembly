@@ -668,6 +668,7 @@ function showPage(name) {
     calendrier: function(){ if (typeof renderCalendrierPage === 'function') renderCalendrierPage(); },
     lecons:     function(){ if (typeof renderLeconsPage === 'function') renderLeconsPage(); },
     nouveautes: function(){ if (typeof renderNouveautesPage === 'function') renderNouveautesPage(); },
+    chiffres:   function(){ if (typeof renderChiffresPage === 'function') renderChiffresPage(); },
     plateau:    function(){ if (typeof renderPlateauPage === 'function') renderPlateauPage(); },
     archi:      function(){ if (typeof renderArchiPage === 'function') renderArchiPage(); },
     compare:    function(){ renderCompare(); },

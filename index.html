@@ -20,7 +20,7 @@
 <!-- v2.96 : connect-src ouvert a playstrategy.org, et a lui seul. Les fonctions PlayStrategy (partie en direct,
      tournois, import par lien) etaient bloquees par cette regle depuis leur ajout ; le site n'y envoie qu'un pseudo
      ou un lien, en lecture seule. Si PlayStrategy refuse les requetes venant d'un autre site (CORS), le message le dit. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' blob: 'sha256-8STPnbw+E3XBBZTJlKw/YzNCMzYXmKRZpCk2DlyHjcE=' 'sha256-xrClgwYGFk8hhEGMu2u07LSxLn0oQO68guvmE6vMhXw=' 'sha256-HZyU3+0an9TgGloQr+5HE3QQ0KnxLRB2We/gOV57StA=' 'sha256-CEsRLM8z602qDiLgLk/EwYdAgnvDSEXqZLY2S2JNzDU=' 'sha256-vPSSUR0q4b8wSgnee15gQgz67URxhHm4MgCgzbsfq2Q=' 'sha256-l+8IXMf8DU5SgvLOVQP3Yf8/vU6jr/z0Fms4QMYrWas='; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' https://playstrategy.org https://cdn.jsdelivr.net https://unpkg.com; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' blob: 'sha256-8STPnbw+E3XBBZTJlKw/YzNCMzYXmKRZpCk2DlyHjcE=' 'sha256-xrClgwYGFk8hhEGMu2u07LSxLn0oQO68guvmE6vMhXw=' 'sha256-HZyU3+0an9TgGloQr+5HE3QQ0KnxLRB2We/gOV57StA=' 'sha256-ozqf9zptEeA+VB/M6bTBzOrpw8VjQjrgQ+EqRuVwyIE=' 'sha256-vPSSUR0q4b8wSgnee15gQgz67URxhHm4MgCgzbsfq2Q=' 'sha256-l+8IXMf8DU5SgvLOVQP3Yf8/vU6jr/z0Fms4QMYrWas='; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' https://playstrategy.org https://cdn.jsdelivr.net https://unpkg.com; base-uri 'self'; form-action 'self'">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#151918">
@@ -2775,6 +2775,46 @@ body.kids-mode #bnav-settings { display: none !important; }
 .lec-barre { height:6px; background:var(--border); border-radius:99px; margin:11px 0 9px; overflow:hidden; }
 .lec-barre span { display:block; height:100%; background:var(--gold); border-radius:99px; }
 .lec-suite { font-size:13px; color:var(--muted); }
+/* ── Les chiffres en mouvement (v3.52) : huit plans, un chiffre par plan ── */
+.chif-scene { min-height:430px; display:flex; align-items:center; }
+.chif-plan { margin:0; width:100%; animation:chif-entre .55s ease both; }
+@keyframes chif-entre { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+.chif-nombre { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+.chif-valeur { font-size:clamp(44px,8vw,86px); line-height:1; color:var(--gold); font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em; animation:chif-chiffre .7s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes chif-chiffre { from { opacity:0; transform:translateY(18px) scale(.94); } to { opacity:1; transform:none; } }
+.chif-unite { font-size:15px; color:var(--muted); }
+.chif-plan figcaption h3 { font-size:21px; margin:0 0 7px; font-weight:500; }
+.chif-plan figcaption p { font-size:14px; color:var(--muted); line-height:1.6; margin:0; max-width:62ch; }
+.chif-barres { margin-top:24px; display:flex; flex-direction:column; gap:9px; max-width:520px; }
+.chif-barre { display:grid; grid-template-columns:118px 1fr 74px; gap:11px; align-items:center; font-size:12.5px; }
+.chif-nom { color:var(--muted); }
+.chif-jauge { height:7px; background:var(--border); border-radius:4px; overflow:hidden; }
+.chif-jauge i { display:block; height:100%; background:var(--gold-dim); border-radius:4px;
+  transform-origin:left; animation:chif-pousse .8s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes chif-pousse { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+.chif-val { text-align:right; font-variant-numeric:tabular-nums; color:var(--gold-dim); }
+.chif-nuage { width:100%; max-width:330px; margin-top:20px; display:block; }
+.chif-nuage circle { fill:var(--gold-dim); opacity:0; animation:chif-point .5s ease both; }
+.chif-plateau circle { fill:none; stroke:var(--gold-dim); stroke-width:1.1; }
+@keyframes chif-point { from { opacity:0; transform:scale(.3); } to { opacity:.75; transform:none; } }
+.chif-barre-outils { display:flex; align-items:center; gap:14px; margin-top:28px;
+  padding-top:18px; border-top:1px solid var(--border); }
+.chif-bouton { background:none; border:1px solid var(--border); border-radius:999px; color:var(--gold);
+  width:34px; height:34px; cursor:pointer; font-size:13px; font-family:inherit; flex:0 0 auto; }
+.chif-bouton:hover { border-color:var(--gold-dim); }
+.chif-points { display:flex; gap:7px; flex:1 1 auto; }
+.chif-point { width:9px; height:9px; border-radius:50%; border:1px solid var(--border);
+  background:none; padding:0; cursor:pointer; }
+.chif-point.chif-ici { background:var(--gold); border-color:var(--gold); }
+.chif-pos { font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.chif-vide { font-size:13px; color:var(--muted); }
+/* Mouvement reduit : tous les plans d'un coup, plus rien qui bouge ni ne defile. */
+.chif-sobre { display:block; }
+.chif-sobre .chif-plan { margin-bottom:44px; animation:none; }
+.chif-sobre .chif-valeur, .chif-sobre .chif-jauge i, .chif-sobre .chif-nuage circle { animation:none; opacity:1; transform:none; }
+@media (max-width:600px){ .chif-barre { grid-template-columns:92px 1fr 60px; } .chif-scene { min-height:380px; } }
+
 /* ── Nouveautés (v3.52) : le journal des versions, relevé dans CHANGELOG.md ── */
 .nouv-intro { font-size:13px; color:var(--muted); margin:0 0 16px; line-height:1.55; }
 .nouv-filtres { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
@@ -3911,6 +3951,9 @@ if (currentLang() === 'EN') { try { _i18nAppliquerTout('EN'); } catch (e) {} }
     </button>
     <button class="cc-button-component cc-button-ghost cc-bg-ghost cc-button-large sidebar-item" id="sid-nouveautes" data-click="showPage('nouveautes'); fermerMenuMobile();">
       <span class="s-icon">📰</span><span class="s-label">Nouveautés</span>
+    </button>
+    <button class="cc-button-component cc-button-ghost cc-bg-ghost cc-button-large sidebar-item" id="sid-chiffres" data-click="showPage('chiffres'); fermerMenuMobile();">
+      <span class="s-icon">📊</span><span class="s-label">Les chiffres</span>
     </button>
     <button class="cc-button-component cc-button-ghost cc-bg-ghost cc-button-large sidebar-item" id="sid-learn" data-click="sidebarNav('learn',this)">
       <span class="s-icon">📖</span><span class="s-label" data-i18n="nav.rules">Règles du jeu</span>
@@ -8444,6 +8487,25 @@ if (currentLang() === 'EN') { try { _i18nAppliquerTout('EN'); } catch (e) {} }
 </div>
 
 <!-- ══════════════════════════════════════════
+     PAGE: LES CHIFFRES EN MOUVEMENT (v3.52)
+     Rempli par renderChiffresPage() dans 68-chiffres-animes.js.
+     Huit plans d'environ sept secondes. Aucun chiffre n'est ecrit dans le HTML :
+     chacun est lu dans le site au moment du rendu, donc la page ne peut pas
+     rester en arriere quand le corpus grossit.
+══════════════════════════════════════════ -->
+<div class="page" id="page-chiffres">
+  <div class="page-header" style="padding-bottom:32px">
+    <div class="section-label"><span class="fr-only">Une minute, huit plans</span><span class="en-only">One minute, eight scenes</span></div>
+    <h2>📊 <span class="fr-only">Les chiffres</span><span class="en-only">The numbers</span></h2>
+  </div>
+  <div style="padding:0 60px 80px;max-width:860px">
+    <div class="fr-only" style="font-size:13px;color:var(--muted);margin-bottom:20px">Ce que le site contient vraiment, un chiffre à la fois. Tout est lu dans les données embarquées au moment où la page s’affiche.</div>
+    <div class="en-only" style="font-size:13px;color:var(--muted);margin-bottom:20px">What the site really holds, one number at a time. Everything is read from the built-in data as the page renders.</div>
+    <div id="chif-corps"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
      PAGE: LE CALENDRIER (v3.44)
      Jours en colonnes, heures en lignes. Rempli par renderCalendrierPage().
 ══════════════════════════════════════════ -->
@@ -9326,7 +9388,7 @@ const APP_VERSION = 'v3.52';
    substitution ne change pas la taille qu'elle annonce. Hors build (dans les
    sources, dans les tests), la valeur n'est pas un nombre : ce qui l'affiche
    doit le prevoir. */
-const APP_POIDS = Number('011620108');
+const APP_POIDS = Number('011637314');
 (function(){
   const el = document.getElementById('app-version-tag');
   if (el) el.textContent = APP_VERSION;
@@ -9970,7 +10032,7 @@ function basculerIndicesCoups(el) { showMoveHints = el.checked; if (typeof drawB
 function basculerTraductionChat(el) { interrupteurCouleur(el); showToast(el.checked ? '🌐 Traduction automatique activée' : 'Traduction désactivée'); }
 function viderHistoriqueConfirme() { if (confirm('Effacer tout l\'historique de parties ? Irréversible.')) { clearGameHistory(); _renderHistoryList(); } }
 function setA11yNombre(cle, valeur) { setA11y(cle, parseFloat(valeur)); }
-/* Généré par tools/actions.js : ne pas modifier à la main. 482 actions.
+/* Généré par tools/actions.js : ne pas modifier à la main. 484 actions.
    Les seules fonctions que les attributs data-click, data-change… peuvent appeler
    (src/main/00a-actions.js). Chaque entrée renvoie la fonction au moment du clic. */
 const _ACTIONS = {
@@ -10064,6 +10126,8 @@ const _ACTIONS = {
   checkAllPermissions: function () { return checkAllPermissions; },
   checkPwStrength: function () { return checkPwStrength; },
   chercherMenaceTactique: function () { return chercherMenaceTactique; },
+  chifAller: function () { return chifAller; },
+  chifBasculer: function () { return chifBasculer; },
   choisirCouleurHeatmap: function () { return choisirCouleurHeatmap; },
   choisirDimCarteTactique: function () { return choisirDimCarteTactique; },
   choisirNotationHistorique: function () { return choisirNotationHistorique; },
@@ -35456,6 +35520,7 @@ function showPage(name) {
     calendrier: function(){ if (typeof renderCalendrierPage === 'function') renderCalendrierPage(); },
     lecons:     function(){ if (typeof renderLeconsPage === 'function') renderLeconsPage(); },
     nouveautes: function(){ if (typeof renderNouveautesPage === 'function') renderNouveautesPage(); },
+    chiffres:   function(){ if (typeof renderChiffresPage === 'function') renderChiffresPage(); },
     plateau:    function(){ if (typeof renderPlateauPage === 'function') renderPlateauPage(); },
     archi:      function(){ if (typeof renderArchiPage === 'function') renderArchiPage(); },
     compare:    function(){ renderCompare(); },
@@ -44596,7 +44661,7 @@ function _sbRepereFinDePartie(winner, moi, deuxJoueurs){
 
 // [page (ou fenetre du menu), adresse en francais, adresse en anglais] -- dans l'ordre du menu
 const ADRESSES_PAGES = [
-  ['home', 'accueil', 'home'], ['setup', 'jouer', 'play'], ['game', 'partie', 'game'], ['historique', 'historique', 'history'], ['campagne', 'campagne', 'campaign'], ['calendrier', 'calendrier', 'calendar'], ['lecons', 'lecons', 'lessons'], ['nouveautes', 'nouveautes', 'whats-new'],
+  ['home', 'accueil', 'home'], ['setup', 'jouer', 'play'], ['game', 'partie', 'game'], ['historique', 'historique', 'history'], ['campagne', 'campagne', 'campaign'], ['calendrier', 'calendrier', 'calendar'], ['lecons', 'lecons', 'lessons'], ['nouveautes', 'nouveautes', 'whats-new'], ['chiffres', 'chiffres', 'numbers'],
   ['corpusstats', 'corpus', 'corpus'], ['import', 'importer', 'import'], ['puzzles', 'problemes', 'puzzles'], ['editor', 'editeur', 'editor'],
   ['variants', 'variantes', 'variants'],
   ['aide', 'aide', 'help'], ['learn', 'regles', 'rules'], ['plateau', 'plateau', 'real-board'], ['academy', 'academy', 'academy'],
@@ -53723,7 +53788,7 @@ const MENU_CATS = [
   { id: 'apprendre', fr: 'Apprendre', en: 'Learn',
     items: ['sid-lecons', 'sid-learn', 'sid-academy', 'sid-openings', 'sid-plateau', 'sid-formateurs', 'sid-aide', 'sid-nouveautes'] },
   { id: 'analyser', fr: 'Analyser', en: 'Analyse',
-    items: ['sid-analysis', 'sid-stats', 'sid-calendrier', 'sid-corpusstats', 'sid-library', 'sid-camera'] },
+    items: ['sid-analysis', 'sid-stats', 'sid-chiffres', 'sid-calendrier', 'sid-corpusstats', 'sid-library', 'sid-camera'] },
   { id: 'explorer', fr: 'Explorer', en: 'Explore',
     items: ['sid-lab', 'sid-archi', 'sid-briefing', 'sid-biblio', 'sid-github'] },
   { id: 'communaute', fr: 'Communauté', en: 'Community',
@@ -54652,6 +54717,230 @@ function nouvPlus() { _nouvVues += NOUV_PAR_PAGE; renderNouveautesPage(); }
 function renderNouveautesPage() {
   const hote = document.getElementById('nouv-corps');
   if (hote) hote.innerHTML = nouvHtml();
+}
+/* ═══════════════════════════════════════════
+   LES CHIFFRES, EN MOUVEMENT  (v3.52)
+   Demande d'ocj94, après une vidéo qui explique treize modèles d'apprentissage
+   automatique en soixante secondes : « possible de faire ça avec les stats du
+   corpus et du labo ? ». Le format marche parce qu'il tient une idée par plan,
+   un chiffre par idée, et qu'il ne s'arrête jamais pour expliquer.
+
+   Huit plans d'environ sept secondes. Aucun chiffre n'est écrit ici : chacun est
+   lu dans le site au moment du rendu — _sbBanques() pour le corpus,
+   ARCHI_CHIFFRES pour les empreintes et les tables, LAB_CFG_DEFAULT pour le
+   Labo, APP_POIDS pour le fichier. Le jour où le corpus grossit, la page le dit
+   d'elle-même ; elle ne peut pas rester en arrière comme le ferait une vidéo.
+
+   Un plan dont la source manque est sauté plutôt que montré faux : les données
+   lourdes du site se chargent à la demande, et cette page peut s'ouvrir avant.
+
+   « prefers-reduced-motion » coupe le défilement et l'animation : tout s'affiche
+   d'un coup, et la liste reste lisible au clavier.
+═══════════════════════════════════════════ */
+
+const CHIF_DUREE = 7000;          // un plan
+let _chifPlan = 0, _chifTimer = null, _chifEnCours = false;
+
+function _chifT(fr, en) { return (typeof _tr === 'function') ? _tr(fr, en) : fr; }
+function _chifE(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function _chifNb(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+function _chifSobre() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+
+/* Les sources du site, chacune protégée : la page peut s'ouvrir avant que les
+   grosses données soient décodées, et un plan sans source est écarté. */
+function chifSources() {
+  const s = {};
+  try { if (typeof _sbBanques === 'function') s.banques = _sbBanques().map(function (b) { return b.length; }); } catch (e) {}
+  try { if (typeof ARCHI_CHIFFRES === 'object') s.archi = ARCHI_CHIFFRES; } catch (e) {}
+  try { if (typeof LAB_CFG_DEFAULT === 'object') s.labo = LAB_CFG_DEFAULT; } catch (e) {}
+  try { if (typeof APP_POIDS === 'number') s.poids = APP_POIDS; } catch (e) {}
+  try { if (typeof LAYOUTS === 'object') s.departs = Object.keys(LAYOUTS).length; } catch (e) {}
+  try { if (typeof NOUV_VERSIONS !== 'undefined') s.versions = NOUV_VERSIONS.length + NOUV_MUETTES.length; } catch (e) {}
+  try { if (typeof BADGES !== 'undefined') s.badges = BADGES.length; } catch (e) {}
+  try { if (typeof LECONS !== 'undefined') s.lecons = LECONS.length; } catch (e) {}
+  try { if (typeof CAMPAGNE !== 'undefined') s.campagne = CAMPAGNE.length; } catch (e) {}
+  return s;
+}
+
+/* Un plan = { cle, chiffre, unite, titre, dessous, barres?, dessin? }.
+   Chaque plan se construit depuis les sources ; il renvoie null s'il lui en manque. */
+function chifPlans() {
+  const s = chifSources(), p = [];
+  const total = s.banques ? s.banques.reduce(function (a, b) { return a + b; }, 0) : 0;
+
+  if (total) p.push({
+    cle: 'corpus', chiffre: total, unite: _chifT('parties réelles', 'real games'),
+    titre: _chifT('Tout part de vraies parties', 'It all starts with real games'),
+    dessous: _chifT('Pas une seule position inventée pour gonfler le chiffre : chacune a été jouée par quelqu’un.',
+                    'Not one invented position to pad the number: every single one was played by someone.')
+  });
+
+  if (s.banques) p.push({
+    cle: 'sources', chiffre: s.banques.length, unite: _chifT('sources', 'sources'),
+    titre: _chifT('Quatre fonds, réunis', 'Four archives, brought together'),
+    dessous: _chifT('MIGS et AbalOnline pour l’histoire du jeu, PlayStrategy pour le championnat du monde, et huit parties de référence.',
+                    'MIGS and AbalOnline for the game’s history, PlayStrategy for the world championship, and eight reference games.'),
+    barres: [['MIGS', s.banques[0]], ['AbalOnline', s.banques[1]], ['PlayStrategy', s.banques[2]], [_chifT('Référence', 'Reference'), s.banques[3]]]
+  });
+
+  if (s.archi && s.archi.empreintes) p.push({
+    cle: 'empreintes', chiffre: s.archi.empreintes, unite: _chifT('empreintes', 'fingerprints'),
+    titre: _chifT('Chaque position, mesurée sur douze axes', 'Every position, measured on twelve axes'),
+    dessous: _chifT('Cohésion, centralité, menaces, lignes de poussée… douze façons de décrire une position en un nombre.',
+                    'Cohesion, centrality, threats, push lines… twelve ways to describe a position as a number.'),
+    dessin: 'nuage'
+  });
+
+  if (s.archi && s.archi.positions4v2) p.push({
+    cle: 'tables', chiffre: s.archi.positions4v2, unite: _chifT('positions résolues', 'solved positions'),
+    titre: _chifT('Les finales, sues par cœur', 'Endgames, known by heart'),
+    dessous: _chifT('Quatre billes contre deux : toutes les positions, et le nombre exact de coups jusqu’au résultat — ' + s.archi.demiCoups4v2 + ' demi-coups au pire.',
+                    'Four marbles against two: every position, and the exact number of moves to the result — ' + s.archi.demiCoups4v2 + ' plies at worst.')
+  });
+
+  if (s.departs) p.push({
+    cle: 'departs', chiffre: s.departs, unite: _chifT('dispositions de départ', 'starting layouts'),
+    titre: _chifT('Bien plus que la Marguerite belge', 'Far more than the Belgian daisy'),
+    dessous: _chifT('Les classiques, celles des joueurs, et celles qu’un modèle a inventées puis qu’on a mesurées une par une.',
+                    'The classics, the players’ own, and those a model invented and that were then measured one by one.'),
+    dessin: 'plateau'
+  });
+
+  if (s.labo && typeof s.labo.elo1 === 'number') p.push({
+    cle: 'labo', chiffre: s.labo.elo1, unite: _chifT('Elo à démontrer', 'Elo to prove'),
+    titre: _chifT('Le Labo ne croit rien sur parole', 'The Lab takes nothing on trust'),
+    dessous: _chifT('Un réglage n’est adopté que si un test séquentiel le sépare de l’ancien — risque de se tromper : '
+                    + (s.labo.alpha * 100) + ' % de chaque côté.',
+                    'A setting is adopted only if a sequential test separates it from the old one — chance of being wrong: '
+                    + (s.labo.alpha * 100) + ' % either way.'),
+    barres: [[_chifT('Criblage', 'Screening'), s.labo.screenPlies], [_chifT('Confirmation', 'Confirmation'), s.labo.confPlies],
+             [_chifT('SPSA, itérations', 'SPSA, iterations'), s.labo.spsaIters]]
+  });
+
+  if (s.versions) p.push({
+    cle: 'versions', chiffre: s.versions, unite: _chifT('versions publiées', 'published versions'),
+    titre: _chifT('Et tout est écrit', 'And all of it is written down'),
+    dessous: _chifT('Chaque version a son entrée dans le journal, relevée telle quelle sur la page Nouveautés.',
+                    'Every version has its entry in the log, read as-is onto the What’s new page.')
+  });
+
+  if (s.poids) p.push({
+    cle: 'poids', chiffre: Math.round(s.poids / 104857.6) / 10, unite: _chifT('Mo, un seul fichier', 'MB, a single file'),
+    titre: _chifT('Tout ça tient dans une page', 'All of it fits in one page'),
+    dessous: _chifT('Le moteur, les parties, les tables de finale et les statistiques : un fichier, qui marche sans réseau.',
+                    'The engine, the games, the endgame tables and the statistics: one file, that works with no network.')
+  });
+
+  return p;
+}
+
+/* ── Les deux petits dessins ── */
+function _chifNuage() {
+  let d = '';
+  for (let i = 0; i < 90; i++) {
+    const a = (i * 2.399963), r = 6 + Math.sqrt(i) * 10.2;
+    const x = 150 + Math.cos(a) * r, y = 90 + Math.sin(a) * r * 0.62;
+    d += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.6" style="animation-delay:' + (i * 16) + 'ms"/>';
+  }
+  return '<svg class="chif-nuage" viewBox="0 0 300 180" aria-hidden="true">' + d + '</svg>';
+}
+
+function _chifPlateau() {
+  const lignes = [5, 6, 7, 8, 9, 8, 7, 6, 5];
+  let d = '', i = 0;
+  lignes.forEach(function (n, r) {
+    for (let c = 0; c < n; c++, i++) {
+      const x = 150 + (c - (n - 1) / 2) * 20, y = 90 + (r - 4) * 17.3;
+      d += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="7.4" style="animation-delay:' + (i * 13) + 'ms"/>';
+    }
+  });
+  return '<svg class="chif-nuage chif-plateau" viewBox="0 0 300 180" aria-hidden="true">' + d + '</svg>';
+}
+
+/* ── Le rendu ── */
+function chifHtml() {
+  const plans = chifPlans();
+  if (!plans.length) return '<p class="chif-vide">' + _chifT('Les données du site ne sont pas encore chargées. Reviens dans un instant.',
+                                                             'The site data is not loaded yet. Come back in a moment.') + '</p>';
+  if (_chifPlan >= plans.length) _chifPlan = 0;
+  const sobre = _chifSobre();
+  const montres = sobre ? plans : [plans[_chifPlan]];
+
+  let h = '<div class="chif-scene' + (sobre ? ' chif-sobre' : '') + '">';
+  montres.forEach(function (p) {
+    h += '<figure class="chif-plan" data-cle="' + _chifE(p.cle) + '">';
+    h += '<div class="chif-nombre"><span class="chif-valeur">' + _chifE(_chifNb(p.chiffre)) + '</span>'
+      + '<span class="chif-unite">' + _chifE(p.unite) + '</span></div>';
+    h += '<figcaption><h3>' + _chifE(p.titre) + '</h3><p>' + _chifE(p.dessous) + '</p></figcaption>';
+    if (p.barres) {
+      const max = Math.max.apply(null, p.barres.map(function (b) { return b[1]; }));
+      h += '<div class="chif-barres">';
+      p.barres.forEach(function (b, i) {
+        h += '<div class="chif-barre"><span class="chif-nom">' + _chifE(b[0]) + '</span>'
+          + '<span class="chif-jauge"><i style="width:' + Math.max(2, Math.round(b[1] * 100 / max)) + '%;animation-delay:' + (i * 140) + 'ms"></i></span>'
+          + '<span class="chif-val">' + _chifE(_chifNb(b[1])) + '</span></div>';
+      });
+      h += '</div>';
+    }
+    if (p.dessin === 'nuage') h += _chifNuage();
+    if (p.dessin === 'plateau') h += _chifPlateau();
+    h += '</figure>';
+  });
+  h += '</div>';
+
+  if (!sobre) {
+    h += '<div class="chif-barre-outils">';
+    h += '<button class="chif-bouton" data-click="chifBasculer()" aria-label="' + _chifT('Lecture ou pause', 'Play or pause') + '">'
+      + (_chifEnCours ? '⏸' : '▶') + '</button>';
+    h += '<div class="chif-points" role="tablist">';
+    plans.forEach(function (p, i) {
+      h += '<button class="chif-point' + (i === _chifPlan ? ' chif-ici' : '') + '" role="tab"'
+        + ' aria-selected="' + (i === _chifPlan ? 'true' : 'false') + '"'
+        + ' aria-label="' + _chifE(p.titre) + '" data-click="chifAller(' + i + ')"></button>';
+    });
+    h += '</div>';
+    h += '<span class="chif-pos">' + (_chifPlan + 1) + ' / ' + plans.length + '</span>';
+    h += '</div>';
+  }
+  return h;
+}
+
+function chifAfficher() {
+  const hote = document.getElementById('chif-corps');
+  if (hote) hote.innerHTML = chifHtml();
+}
+
+function chifAller(i) { _chifPlan = i; chifAfficher(); if (_chifEnCours) chifRelancer(); }
+
+function chifSuivant() {
+  const n = chifPlans().length;
+  if (!n) return;
+  _chifPlan = (_chifPlan + 1) % n;
+  chifAfficher();
+}
+
+function chifRelancer() {
+  if (_chifTimer) clearInterval(_chifTimer);
+  _chifTimer = setInterval(chifSuivant, CHIF_DUREE);
+}
+
+function chifBasculer() {
+  _chifEnCours = !_chifEnCours;
+  if (_chifEnCours) chifRelancer();
+  else if (_chifTimer) { clearInterval(_chifTimer); _chifTimer = null; }
+  chifAfficher();
+}
+
+function chifArreter() {
+  _chifEnCours = false;
+  if (_chifTimer) { clearInterval(_chifTimer); _chifTimer = null; }
+}
+
+function renderChiffresPage() {
+  _chifPlan = 0;
+  _chifEnCours = !_chifSobre();
+  chifAfficher();
+  if (_chifEnCours) chifRelancer();
 }
 <!-- fin du script principal (src/main/*.js) : une piece a part, pour qu'aucun module ne la porte (v3.27) -->
 </script>

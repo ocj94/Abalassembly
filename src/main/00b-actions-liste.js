@@ -1,4 +1,4 @@
-/* Généré par tools/actions.js : ne pas modifier à la main. 482 actions.
+/* Généré par tools/actions.js : ne pas modifier à la main. 484 actions.
    Les seules fonctions que les attributs data-click, data-change… peuvent appeler
    (src/main/00a-actions.js). Chaque entrée renvoie la fonction au moment du clic. */
 const _ACTIONS = {
@@ -92,6 +92,8 @@ const _ACTIONS = {
   checkAllPermissions: function () { return checkAllPermissions; },
   checkPwStrength: function () { return checkPwStrength; },
   chercherMenaceTactique: function () { return chercherMenaceTactique; },
+  chifAller: function () { return chifAller; },
+  chifBasculer: function () { return chifBasculer; },
   choisirCouleurHeatmap: function () { return choisirCouleurHeatmap; },
   choisirDimCarteTactique: function () { return choisirDimCarteTactique; },
   choisirNotationHistorique: function () { return choisirNotationHistorique; },

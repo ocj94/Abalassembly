@@ -133,6 +133,9 @@
     <button class="cc-button-component cc-button-ghost cc-bg-ghost cc-button-large sidebar-item" id="sid-nouveautes" data-click="showPage('nouveautes'); fermerMenuMobile();">
       <span class="s-icon">📰</span><span class="s-label">Nouveautés</span>
     </button>
+    <button class="cc-button-component cc-button-ghost cc-bg-ghost cc-button-large sidebar-item" id="sid-chiffres" data-click="showPage('chiffres'); fermerMenuMobile();">
+      <span class="s-icon">📊</span><span class="s-label">Les chiffres</span>
+    </button>
     <button class="cc-button-component cc-button-ghost cc-bg-ghost cc-button-large sidebar-item" id="sid-learn" data-click="sidebarNav('learn',this)">
       <span class="s-icon">📖</span><span class="s-label" data-i18n="nav.rules">Règles du jeu</span>
     </button>
@@ -4661,6 +4664,25 @@
   </div>
   <div style="padding:0 60px 80px;max-width:860px">
     <div id="nouv-corps"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAGE: LES CHIFFRES EN MOUVEMENT (v3.52)
+     Rempli par renderChiffresPage() dans 68-chiffres-animes.js.
+     Huit plans d'environ sept secondes. Aucun chiffre n'est ecrit dans le HTML :
+     chacun est lu dans le site au moment du rendu, donc la page ne peut pas
+     rester en arriere quand le corpus grossit.
+══════════════════════════════════════════ -->
+<div class="page" id="page-chiffres">
+  <div class="page-header" style="padding-bottom:32px">
+    <div class="section-label"><span class="fr-only">Une minute, huit plans</span><span class="en-only">One minute, eight scenes</span></div>
+    <h2>📊 <span class="fr-only">Les chiffres</span><span class="en-only">The numbers</span></h2>
+  </div>
+  <div style="padding:0 60px 80px;max-width:860px">
+    <div class="fr-only" style="font-size:13px;color:var(--muted);margin-bottom:20px">Ce que le site contient vraiment, un chiffre à la fois. Tout est lu dans les données embarquées au moment où la page s’affiche.</div>
+    <div class="en-only" style="font-size:13px;color:var(--muted);margin-bottom:20px">What the site really holds, one number at a time. Everything is read from the built-in data as the page renders.</div>
+    <div id="chif-corps"></div>
   </div>
 </div>
 

@@ -58,6 +58,7 @@ Every page of the site, by its identifier in `index.html`. **This list is checke
 | `page-campagne` | Campaign | Twenty-four named opponents in four chapters (v3.41). |
 | `page-lecons` | Seven lessons | Seven two-minute screens for someone who has never played (v3.46). |
 | `page-nouveautes` | What's new | The version log, read from `CHANGELOG.md` by `tools/nouveautes.js` (v3.52). |
+| `page-chiffres` | The numbers | Eight scenes in sequence, one number each, all read from the built-in data at render time (v3.52). |
 | `page-learn` | Rules | The complete rules, as a reference. |
 | `page-academy` | Abalone Academy | The long lessons and strategy. |
 | `page-openings` | Openings | The opening tree drawn from real games. |
