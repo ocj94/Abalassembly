@@ -1,8 +1,10 @@
-/* Généré par tools/nouveautes.js : ne pas modifier à la main. 109 versions, 96 avec un titre.
+/* Généré par tools/nouveautes.js : ne pas modifier à la main. 111 versions, 98 avec un titre.
    Relevé dans CHANGELOG.md et CHANGELOG.en.md : [version, titre, title, étiquette, pour le joueur].
    Le dernier champ vaut 1 quand la version change quelque chose que le joueur voit, 0 quand
    elle touche à la sécurité, aux tests, à la documentation ou à l’outillage du dépôt. */
 const NOUV_VERSIONS = [
+  ["v3.53","Les mentions légales nomment l'hébergeur","The legal notice names the host","",1],
+  ["v3.52","Une page Nouveautés, pour lire le journal sans quitter le jeu","A What's new page, to read the changelog without leaving the game","",1],
   ["v3.51","Le championnat du monde entre dans le corpus","The world championship enters the corpus","",1],
   ["v3.50","Deux planches de plus, et le blueprint en PDF","Two more sheets, and the blueprint as a PDF","",0],
   ["v3.49","Le blueprint remis à jour — et empêché de dériver","The blueprint brought up to date — and stopped from drifting","",0],

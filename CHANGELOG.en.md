@@ -9,6 +9,49 @@ Versions match `APP_VERSION` in `index.html` and the
 This file exists because the history lived only in the Releases, and so was
 invisible offline — which contradicts the project's own principle.
 
+## [v3.53]
+
+### The legal notice names the host
+One line was missing, and it was the only one making the publisher's anonymity
+irregular. French law requires the name and address of the host of **every**
+website publisher, professional or not; a non-professional publisher may withhold
+their own identity — but on that condition, and that condition alone.
+
+The legal notice now names **GitHub, Inc.**, 88 Colin P. Kelly Jr. Street, San
+Francisco, CA 94107, United States, which serves the pages through GitHub Pages.
+
+The legal basis is corrected along the way: these obligations are no longer in
+article 6, III of the LCEN, where they are still often cited. Law no. 2024-449 of
+21 May 2024 moved them to **article 1-1**, in force since 23 May 2024; the
+anonymity regime for non-professional publishers is in part II of that article.
+
+A test locks the name, the address and the basis, and refuses article 6, III
+being given as the current basis.
+
+## [v3.52]
+
+### A What's new page, to read the changelog without leaving the game
+The changelog lived in two Markdown files on GitHub: unreadable offline, and
+invisible to anyone who plays without ever opening the repository.
+
+The **What's new** page collects it automatically (`tools/nouveautes.js`) from
+both changelogs and sorts it: 96 versions have a title, of which 87 change
+something for the player and 9 are "under the hood" (tests, repository,
+architecture). Thirteen older versions have no title and are counted separately.
+A test compares the embedded list to what the tool collects: the changelog and
+the page can no longer drift apart.
+
+### A Numbers page, animated, that reads the site instead of reciting it
+Eight scenes tell the corpus, the sources, the fingerprints, the endgame tables,
+the starting positions, the Lab, the published versions and the file's weight.
+**None of those numbers is written in the page**: each is read live from the
+embedded data (`_sbBanques`, `ARCHI_CHIFFRES`, `LAB_CFG_DEFAULT`, `APP_POIDS`,
+`LAYOUTS`), and a test refuses any large hardcoded number in the module. When the
+corpus grows, the page follows on its own.
+
+Reduced motion (`prefers-reduced-motion`) shows all eight scenes at once, with no
+animation and no toolbar.
+
 ## [v3.51]
 
 ### The world championship enters the corpus

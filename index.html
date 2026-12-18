@@ -20,7 +20,7 @@
 <!-- v2.96 : connect-src ouvert a playstrategy.org, et a lui seul. Les fonctions PlayStrategy (partie en direct,
      tournois, import par lien) etaient bloquees par cette regle depuis leur ajout ; le site n'y envoie qu'un pseudo
      ou un lien, en lecture seule. Si PlayStrategy refuse les requetes venant d'un autre site (CORS), le message le dit. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' blob: 'sha256-8STPnbw+E3XBBZTJlKw/YzNCMzYXmKRZpCk2DlyHjcE=' 'sha256-xrClgwYGFk8hhEGMu2u07LSxLn0oQO68guvmE6vMhXw=' 'sha256-HZyU3+0an9TgGloQr+5HE3QQ0KnxLRB2We/gOV57StA=' 'sha256-ozqf9zptEeA+VB/M6bTBzOrpw8VjQjrgQ+EqRuVwyIE=' 'sha256-vPSSUR0q4b8wSgnee15gQgz67URxhHm4MgCgzbsfq2Q=' 'sha256-l+8IXMf8DU5SgvLOVQP3Yf8/vU6jr/z0Fms4QMYrWas='; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' https://playstrategy.org https://cdn.jsdelivr.net https://unpkg.com; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' blob: 'sha256-8STPnbw+E3XBBZTJlKw/YzNCMzYXmKRZpCk2DlyHjcE=' 'sha256-xrClgwYGFk8hhEGMu2u07LSxLn0oQO68guvmE6vMhXw=' 'sha256-HZyU3+0an9TgGloQr+5HE3QQ0KnxLRB2We/gOV57StA=' 'sha256-r4TAPoQt/iMEBdoUyev1pFHXTHkTHaYBKc6WkdXaDa4=' 'sha256-vPSSUR0q4b8wSgnee15gQgz67URxhHm4MgCgzbsfq2Q=' 'sha256-l+8IXMf8DU5SgvLOVQP3Yf8/vU6jr/z0Fms4QMYrWas='; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' https://playstrategy.org https://cdn.jsdelivr.net https://unpkg.com; base-uri 'self'; form-action 'self'">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#151918">
@@ -8128,6 +8128,12 @@ if (currentLang() === 'EN') { try { _i18nAppliquerTout('EN'); } catch (e) {} }
     <p style="margin-top:16px">Le jeu <strong>Abalone®</strong> a été créé par Michel Lalet et Laurent Levi. La marque Abalone est une marque déposée d'Abalone S.A. Ce site est un projet de fan, non affilié et non approuvé par Abalone S.A.</p>
     <p style="margin-top:16px">Abalassembly n'est pas hébergé sous le nom de domaine « Abalone.com » ni associé à celui-ci — cette mention, présente par erreur dans une version antérieure du site, a été corrigée.</p>
     <p style="margin-top:16px">Aucune société, aucune entité légale n'édite ce site : il s'agit d'un projet individuel, sans activité commerciale.</p>
+
+    <h3 style="color:var(--white);font-size:18px;margin-top:32px;margin-bottom:8px">Hébergeur</h3>
+    <p>Les pages de ce site sont servies par <strong style="color:var(--white)">GitHub Pages</strong>.</p>
+    <p style="margin-top:12px"><strong>GitHub, Inc.</strong><br>88 Colin P. Kelly Jr. Street<br>San Francisco, CA 94107<br>États-Unis<br>Contact : <a href="https://support.github.com" target="_blank" rel="noopener" style="color:var(--gold)">support.github.com</a></p>
+    <p style="margin-top:16px">Cette mention est publiée en application de l'<strong>article 1-1 de la loi n° 2004-575 du 21 juin 2004</strong> pour la confiance dans l'économie numérique (LCEN) — article auquel la loi n° 2024-449 du 21 mai 2024 a transféré ces obligations, qui figuraient auparavant à l'article 6, III, et qui s'applique depuis le 23 mai 2024.</p>
+    <p style="margin-top:16px">Ce service étant édité à titre non professionnel, son éditeur ne tient publiquement à disposition que le nom et l'adresse de son hébergeur, conformément au <strong>II du même article</strong>, ses éléments d'identification personnelle ayant été communiqués à celui-ci. Toute demande le concernant peut être adressée par une <a href="https://github.com/ocj94/Abalassembly/issues" target="_blank" rel="noopener" style="color:var(--gold)">issue du dépôt</a> ; l'autorité judiciaire peut en obtenir l'identité auprès de l'hébergeur.</p>
   </div>
 </div>
 
@@ -9379,7 +9385,7 @@ if (currentLang() === 'EN') { try { _i18nAppliquerTout('EN'); } catch (e) {} }
    version nulle part sur le site avant -- seul GitHub (releases/wiki)
    la tracait, invisible pour qui n'y va jamais. Signale par ocj94.
 ═══════════════════════════════════════════ */
-const APP_VERSION = 'v3.52';
+const APP_VERSION = 'v3.53';
 /* v3.49 : le poids du fichier, ecrit par tools/build.js apres l'assemblage.
    Il etait ecrit a la main dans la fiche pour IA, et il annoncait 7,7 Mo quand
    le fichier en faisait 11,0 : trois relectures d'architecture n'avaient pas
@@ -9388,7 +9394,7 @@ const APP_VERSION = 'v3.52';
    substitution ne change pas la taille qu'elle annonce. Hors build (dans les
    sources, dans les tests), la valeur n'est pas un nombre : ce qui l'affiche
    doit le prevoir. */
-const APP_POIDS = Number('011637314');
+const APP_POIDS = Number('011639002');
 (function(){
   const el = document.getElementById('app-version-tag');
   if (el) el.textContent = APP_VERSION;
@@ -54505,11 +54511,13 @@ function renderLeconsPage() {
   const hote = document.getElementById('lecons-corps');
   if (hote) hote.innerHTML = leconsHtml();
 }
-/* Généré par tools/nouveautes.js : ne pas modifier à la main. 109 versions, 96 avec un titre.
+/* Généré par tools/nouveautes.js : ne pas modifier à la main. 111 versions, 98 avec un titre.
    Relevé dans CHANGELOG.md et CHANGELOG.en.md : [version, titre, title, étiquette, pour le joueur].
    Le dernier champ vaut 1 quand la version change quelque chose que le joueur voit, 0 quand
    elle touche à la sécurité, aux tests, à la documentation ou à l’outillage du dépôt. */
 const NOUV_VERSIONS = [
+  ["v3.53","Les mentions légales nomment l'hébergeur","The legal notice names the host","",1],
+  ["v3.52","Une page Nouveautés, pour lire le journal sans quitter le jeu","A What's new page, to read the changelog without leaving the game","",1],
   ["v3.51","Le championnat du monde entre dans le corpus","The world championship enters the corpus","",1],
   ["v3.50","Deux planches de plus, et le blueprint en PDF","Two more sheets, and the blueprint as a PDF","",0],
   ["v3.49","Le blueprint remis à jour — et empêché de dériver","The blueprint brought up to date — and stopped from drifting","",0],

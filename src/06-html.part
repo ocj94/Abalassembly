@@ -4309,6 +4309,12 @@
     <p style="margin-top:16px">Le jeu <strong>Abalone®</strong> a été créé par Michel Lalet et Laurent Levi. La marque Abalone est une marque déposée d'Abalone S.A. Ce site est un projet de fan, non affilié et non approuvé par Abalone S.A.</p>
     <p style="margin-top:16px">Abalassembly n'est pas hébergé sous le nom de domaine « Abalone.com » ni associé à celui-ci — cette mention, présente par erreur dans une version antérieure du site, a été corrigée.</p>
     <p style="margin-top:16px">Aucune société, aucune entité légale n'édite ce site : il s'agit d'un projet individuel, sans activité commerciale.</p>
+
+    <h3 style="color:var(--white);font-size:18px;margin-top:32px;margin-bottom:8px">Hébergeur</h3>
+    <p>Les pages de ce site sont servies par <strong style="color:var(--white)">GitHub Pages</strong>.</p>
+    <p style="margin-top:12px"><strong>GitHub, Inc.</strong><br>88 Colin P. Kelly Jr. Street<br>San Francisco, CA 94107<br>États-Unis<br>Contact : <a href="https://support.github.com" target="_blank" rel="noopener" style="color:var(--gold)">support.github.com</a></p>
+    <p style="margin-top:16px">Cette mention est publiée en application de l'<strong>article 1-1 de la loi n° 2004-575 du 21 juin 2004</strong> pour la confiance dans l'économie numérique (LCEN) — article auquel la loi n° 2024-449 du 21 mai 2024 a transféré ces obligations, qui figuraient auparavant à l'article 6, III, et qui s'applique depuis le 23 mai 2024.</p>
+    <p style="margin-top:16px">Ce service étant édité à titre non professionnel, son éditeur ne tient publiquement à disposition que le nom et l'adresse de son hébergeur, conformément au <strong>II du même article</strong>, ses éléments d'identification personnelle ayant été communiqués à celui-ci. Toute demande le concernant peut être adressée par une <a href="https://github.com/ocj94/Abalassembly/issues" target="_blank" rel="noopener" style="color:var(--gold)">issue du dépôt</a> ; l'autorité judiciaire peut en obtenir l'identité auprès de l'hébergeur.</p>
   </div>
 </div>
 

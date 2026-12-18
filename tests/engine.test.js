@@ -7652,6 +7652,35 @@ test('v3.21, polices hebergees : plus aucun appel a Google Fonts (jeu, ecosystem
 // ═══════════════════════════════════════════
 // v3.52 : la page Les chiffres ne recite rien, elle lit le site
 // ═══════════════════════════════════════════
+// v3.53 : les mentions legales nomment l'hebergeur
+// ═══════════════════════════════════════════
+test('\u2696\ufe0f Mentions legales : l\u2019hebergeur est nomme, avec son adresse et le bon fondement', () => {
+  /* La LCEN exige le nom et l'adresse de l'hebergeur de TOUT editeur. Un editeur non
+     professionnel peut, lui, rester anonyme — mais seulement s'il publie ces deux
+     elements-la (art. 1-1, II). Sans eux, l'anonymat n'est pas couvert. */
+  const i = _SRC_INDEX.indexOf('id="page-mentions"');
+  assert.ok(i > 0, 'la page des mentions legales existe');
+  const page = _SRC_INDEX.slice(i, _SRC_INDEX.indexOf('id="page-privacy"'));
+
+  assert.match(page, /GitHub, Inc\./, 'le nom de l\u2019hebergeur');
+  assert.match(page, /88 Colin P\. Kelly Jr\. Street/, 'son adresse');
+  assert.match(page, /San Francisco, CA 94107/, 'la suite de l\u2019adresse');
+  assert.match(page, /GitHub Pages/, 'ce qui sert les pages');
+
+  /* Le fondement a demenage : la loi SREN du 21 mai 2024 a transfere ces obligations de
+     l'article 6, III a l'article 1-1, en vigueur depuis le 23 mai 2024. Citer 6-III comme
+     fondement ACTUEL serait faux ; le citer comme ancien emplacement est exact. */
+  assert.match(page, /article 1-1/, 'le fondement en vigueur');
+  assert.match(page, /2024-449/, 'la loi qui l\u2019a deplace');
+  assert.match(page, /auparavant à l'article 6, III/, '6-III n\u2019est cite que comme ancien emplacement');
+  assert.ok(!/en application de l'article 6, III/i.test(page), '6-III ne doit pas etre donne comme fondement actuel');
+
+  // le regime d'anonymat repose sur une condition : l'identite est chez l'hebergeur
+  assert.match(page, /non professionnel/, 'la qualite d\u2019editeur non professionnel');
+  assert.match(page, /communiqués à celui-ci|communiqu/, 'la condition : identite communiquee a l\u2019hebergeur');
+});
+
+// ═══════════════════════════════════════════
 test('📊 Les chiffres : chaque plan lit une source vivante, aucun nombre n\u2019est ecrit dans le module', () => {
   const fs = require('fs'), path = require('path');
   const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'main', '68-chiffres-animes.js'), 'utf8');

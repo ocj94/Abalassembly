@@ -9,6 +9,49 @@ Les versions correspondent à `APP_VERSION` dans `index.html` et aux
 Ce fichier existe parce que l'historique ne vivait que dans les Releases,
 donc invisible hors ligne — ce qui contredit le principe du projet.
 
+## [v3.53]
+
+### Les mentions légales nomment l'hébergeur
+Il manquait une ligne, et c'était la seule qui rendait l'anonymat de l'éditeur
+irrégulier. La LCEN exige le nom et l'adresse de l'hébergeur de **tout** éditeur
+de site, professionnel ou non ; un éditeur non professionnel peut, lui, ne pas
+publier son identité — mais à cette condition-là, et à elle seule.
+
+Les mentions légales nomment désormais **GitHub, Inc.**, 88 Colin P. Kelly Jr.
+Street, San Francisco, CA 94107, États-Unis, qui sert les pages par GitHub Pages.
+
+Le fondement est corrigé au passage : ces obligations ne sont plus à l'article 6,
+III de la LCEN, où on les cite encore souvent. La loi n° 2024-449 du 21 mai 2024
+les a transférées à l'**article 1-1**, en vigueur depuis le 23 mai 2024 ; le
+régime d'anonymat de l'éditeur non professionnel est au II de ce même article.
+
+Un test verrouille le nom, l'adresse et le fondement, et refuse que l'article 6,
+III soit donné comme fondement actuel.
+
+## [v3.52]
+
+### Une page Nouveautés, pour lire le journal sans quitter le jeu
+Le journal des modifications vivait dans deux fichiers Markdown sur GitHub :
+illisible hors ligne, et invisible pour qui joue sans jamais ouvrir le dépôt.
+
+La page **Nouveautés** le relève automatiquement (`tools/nouveautes.js`) dans les
+deux journaux et le trie : 96 versions ont un titre, dont 87 changent quelque
+chose pour le joueur et 9 sont « sous le capot » (tests, dépôt, architecture).
+Treize versions anciennes n'ont pas de titre et sont comptées à part. Un test
+compare la liste embarquée à ce que l'outil relève : le journal et la page ne
+peuvent plus diverger.
+
+### Une page Les chiffres, animée, qui lit le site au lieu de le réciter
+Huit plans racontent le corpus, les sources, les empreintes, les tables de
+finale, les dispositions de départ, le Labo, les versions publiées et le poids du
+fichier. **Aucun de ces chiffres n'est écrit dans la page** : chacun est lu au vol
+dans les données embarquées (`_sbBanques`, `ARCHI_CHIFFRES`, `LAB_CFG_DEFAULT`,
+`APP_POIDS`, `LAYOUTS`), et un test refuse tout grand nombre écrit en dur dans le
+module. Quand le corpus grossit, la page suit toute seule.
+
+Le mouvement réduit (`prefers-reduced-motion`) affiche les huit plans d'un coup,
+sans animation ni barre d'outils.
+
 ## [v3.51]
 
 ### Le championnat du monde entre dans le corpus
